@@ -10,6 +10,10 @@ body {
   font-weight: 900;
 }
 
+.game-score::after {
+  content: attr(data-score);
+}
+
 .field-cell {
   background: #d6cdc4;
   width: 75px;
@@ -23,55 +27,99 @@ body {
 
   &--2 {
     background: #eee4da;
+
+    &::after {
+      content: '2';
+    }
   }
 
   &--4 {
     background: #ede0c8;
+
+    &::after {
+      content: '4';
+    }
   }
 
   &--8 {
     background: #f2b179;
     color: #f9f6f2;
+
+    &::after {
+      content: '8';
+    }
   }
 
   &--16 {
     background: #f59563;
     color: #f9f6f2;
+
+    &::after {
+      content: '16';
+    }
   }
 
   &--32 {
     background: #f67c5f;
     color: #f9f6f2;
+
+    &::after {
+      content: '32';
+    }
   }
 
   &--64 {
     background: #f65e3b;
     color: #f9f6f2;
+
+    &::after {
+      content: '64';
+    }
   }
 
   &--128 {
     background: #edcf72;
     color: #f9f6f2;
+
+    &::after {
+      content: '128';
+    }
   }
 
   &--256 {
     background: #edcc61;
     color: #f9f6f2;
+
+    &::after {
+      content: '256';
+    }
   }
 
   &--512 {
     background: #edc850;
     color: #f9f6f2;
+
+    &::after {
+      content: '512';
+    }
   }
 
   &--1024 {
     background: #edc53f;
     color: #f9f6f2;
+
+    &::after {
+      content: '1024';
+    }
   }
 
   &--2048 {
     background: #edc22e;
     color: #f9f6f2;
+
+    &::after {
+      content: '2048';
+    }
   }
 }
 
@@ -135,22 +183,30 @@ h1 {
   height: 75px;
 
   transition: 0.25s ease background;
-}
 
-.start {
-  background: #1dae28;
-  font-size: 20px;
+  &__start {
+    background: #1dae28;
+    font-size: 20px;
 
-  &:hover {
-    background: #179921;
+    &:hover {
+      background: #179921;
+    }
+
+    &::after {
+      content: 'start';
+    }
   }
-}
 
-.restart {
-  background: #f1b2b2;
+  &__restart {
+    background: #f1b2b2;
 
-  &:hover {
-    background: #f87474;
+    &:hover {
+      background: #f87474;
+    }
+
+    &::after {
+      content: 'restart';
+    }
   }
 }
 
@@ -163,10 +219,27 @@ h1 {
   text-align: center;
   border-radius: 5px;
   font-size: 20px;
-}
 
-.hidden {
-  display: none;
+  &__start {
+    &::after {
+      content: 'Press "Start" to begin game. Good luck!';
+    }
+  }
+
+  &__win {
+    background: #edc22e;
+    color: #f9f6f2;
+
+    &::after {
+      content: 'Winner! Congrats! You did it!';
+    }
+  }
+
+  &__lose {
+    &::after {
+      content: 'You lose! Restart the game?';
+    }
+  }
 }
 
 .container {
@@ -174,11 +247,6 @@ h1 {
   flex-direction: column;
   align-items: center;
   width: 350px;
-}
-
-.message-win {
-  background: #edc22e;
-  color: #f9f6f2;
 }
 
 .message-container {
